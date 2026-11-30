@@ -8,7 +8,7 @@ import SignInPage from './pages/SignInPage'
 import ResetPasswordPage from './pages/ResetPasswordPage'
 import AuthConfirmPage from './pages/AuthConfirmPage'
 import PricingPage from './pages/PricingPage'
-// import PractitionersPage from './pages/PractitionersPage'
+import PractitionersPage from './pages/PractitionersPage'
 import GiftPage from './pages/GiftPage'
 import RedeemPage from './pages/RedeemPage'
 import PartnershipPage from './pages/PartnershipPage'
@@ -73,11 +73,18 @@ function App() {
           <Route path="/reset-password" element={<ResetPasswordPage />} />
           <Route path="/auth/confirm" element={<AuthConfirmPage />} />
           <Route path="/pricing" element={<PricingPage />} />
-          {/* Hidden while it holds sample profiles (Johanna, 10 Nov 2026): the
-              address goes to the home page. To bring the page back, restore the
-              import above, this route, and the menu link in Navbar.jsx:
-              <Route path="/practitioners" element={<PractitionersPage />} /> */}
-          <Route path="/practitioners" element={<Navigate to="/" replace />} />
+          {/* Hidden from the public while it holds sample profiles (Johanna,
+              10 Nov 2026). Admins can open it to review the wording (30 Nov).
+              To make it public again, drop the AdminProtectedRoute wrapper
+              and restore the menu link in Navbar.jsx. */}
+          <Route
+            path="/practitioners"
+            element={
+              <AdminProtectedRoute>
+                <PractitionersPage />
+              </AdminProtectedRoute>
+            }
+          />
           <Route path="/gift" element={<GiftPage />} />
           <Route path="/redeem" element={<RedeemPage />} />
           {/* Practitioner Partnership — intentionally not linked in the nav;
