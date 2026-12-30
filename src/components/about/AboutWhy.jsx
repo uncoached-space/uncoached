@@ -6,7 +6,7 @@ const AboutWhy = () => {
         <section className="whitespace-pre-line py-24 relative overflow-hidden -mt-8">
             {/* Background */}
             <div className="absolute inset-0 z-0">
-                <img
+                <img loading="lazy" decoding="async"
                     src={import.meta.env.BASE_URL + "bg/about/S3 Why Uncoached Exists - about.webp"}
                     alt="Why Uncoached Exists Background"
                     className="w-full h-full object-cover"

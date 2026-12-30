@@ -7,7 +7,7 @@ const DeeperWorkSection = () => {
         <section className="whitespace-pre-line py-16 lg:py-24 relative overflow-hidden bg-bone" id="deeper-work">
             {/* Background with overlay — desktop only; on mobile the image is stacked above the text */}
             <div className="absolute inset-0 z-0 hidden lg:block">
-                <img src={import.meta.env.BASE_URL + "bg/S3-deeper-work-v2.webp"} alt="" className="w-full h-full object-cover" />
+                <img loading="lazy" decoding="async" src={import.meta.env.BASE_URL + "bg/S3-deeper-work-v2.webp"} alt="" className="w-full h-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-r from-transparent via-bone/60 to-bone"></div>
             </div>
 
@@ -16,7 +16,7 @@ const DeeperWorkSection = () => {
                     left and deliberately empty light space on the right for the text to
                     sit over. Cropped to a portrait-friendly frame here, so phones get
                     the scene rather than the empty half. */}
-                <img
+                <img loading="lazy" decoding="async"
                     src={import.meta.env.BASE_URL + "bg/S3-deeper-work-mobile.webp"}
                     alt="Deeper work, on your own timing"
                     className="lg:hidden w-full aspect-[745/570] object-cover rounded-2xl mb-8 shadow-md"

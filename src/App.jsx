@@ -1,61 +1,63 @@
+import { Suspense } from 'react'
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import lazyPage from './lib/lazyPage'
 import { AuthProvider } from './context/AuthContext'
 import { SiteCopyProvider } from './context/SiteCopyContext'
 import LandingPage from './pages/LandingPage'
-import AboutPage from './pages/AboutPage'
-import SignUpPage from './pages/SignUpPage'
-import SignInPage from './pages/SignInPage'
-import ResetPasswordPage from './pages/ResetPasswordPage'
-import AuthConfirmPage from './pages/AuthConfirmPage'
-import PricingPage from './pages/PricingPage'
-import PractitionersPage from './pages/PractitionersPage'
-import GiftPage from './pages/GiftPage'
-import RedeemPage from './pages/RedeemPage'
-import PartnershipPage from './pages/PartnershipPage'
-import PartnershipApplyPage from './pages/PartnershipApplyPage'
-import TermsPage from './pages/legal/TermsPage'
-import PrivacyPage from './pages/legal/PrivacyPage'
-import BillingPage from './pages/legal/BillingPage'
+const AboutPage = lazyPage(() => import('./pages/AboutPage'))
+const SignUpPage = lazyPage(() => import('./pages/SignUpPage'))
+const SignInPage = lazyPage(() => import('./pages/SignInPage'))
+const ResetPasswordPage = lazyPage(() => import('./pages/ResetPasswordPage'))
+const AuthConfirmPage = lazyPage(() => import('./pages/AuthConfirmPage'))
+const PricingPage = lazyPage(() => import('./pages/PricingPage'))
+const PractitionersPage = lazyPage(() => import('./pages/PractitionersPage'))
+const GiftPage = lazyPage(() => import('./pages/GiftPage'))
+const RedeemPage = lazyPage(() => import('./pages/RedeemPage'))
+const PartnershipPage = lazyPage(() => import('./pages/PartnershipPage'))
+const PartnershipApplyPage = lazyPage(() => import('./pages/PartnershipApplyPage'))
+const TermsPage = lazyPage(() => import('./pages/legal/TermsPage'))
+const PrivacyPage = lazyPage(() => import('./pages/legal/PrivacyPage'))
+const BillingPage = lazyPage(() => import('./pages/legal/BillingPage'))
 import ScrollToTop from './components/ScrollToTop'
 import StickyMobileCTA from './components/StickyMobileCTA'
-import NotFoundPage from './pages/NotFoundPage'
+const NotFoundPage = lazyPage(() => import('./pages/NotFoundPage'))
 import { Analytics } from '@vercel/analytics/react'
 import ProtectedRoute from './components/ProtectedRoute'
 import AdminProtectedRoute from './components/AdminProtectedRoute'
-import AdminLayout from './components/AdminLayout'
+const AdminLayout = lazyPage(() => import('./components/AdminLayout'))
 
 // Admin Pages
-import AdminDashboardPage from './pages/admin/AdminDashboardPage'
-import AdminAudioFamiliesPage from './pages/admin/AdminAudioFamiliesPage'
-import AdminAudioBreathsPage from './pages/admin/AdminAudioBreathsPage'
-import AdminGuidedShiftCategoriesPage from './pages/admin/AdminGuidedShiftCategoriesPage'
-import AdminGuidedShiftsPage from './pages/admin/AdminGuidedShiftsPage'
-import AdminPocketPromptCategoriesPage from './pages/admin/AdminPocketPromptCategoriesPage'
-import AdminPocketPromptsPage from './pages/admin/AdminPocketPromptsPage'
-import AdminClarityCardsPage from './pages/admin/AdminClarityCardsPage'
-import AdminAffirmationCategoriesPage from './pages/admin/AdminAffirmationCategoriesPage'
-import AdminAffirmationsPage from './pages/admin/AdminAffirmationsPage'
-import AdminAfformationsPage from './pages/admin/AdminAfformationsPage'
-import AdminVoiceNotesPage from './pages/admin/AdminVoiceNotesPage'
-import AdminPractitionersPage from './pages/admin/AdminPractitionersPage'
-import AdminSiteCopyPage from './pages/admin/AdminSiteCopyPage'
-import AdminAgreementRecordsPage from './pages/admin/AdminAgreementRecordsPage'
-import AdminBackupPage from './pages/admin/AdminBackupPage'
+const AdminDashboardPage = lazyPage(() => import('./pages/admin/AdminDashboardPage'))
+const AdminAudioFamiliesPage = lazyPage(() => import('./pages/admin/AdminAudioFamiliesPage'))
+const AdminAudioBreathsPage = lazyPage(() => import('./pages/admin/AdminAudioBreathsPage'))
+const AdminGuidedShiftCategoriesPage = lazyPage(() => import('./pages/admin/AdminGuidedShiftCategoriesPage'))
+const AdminGuidedShiftsPage = lazyPage(() => import('./pages/admin/AdminGuidedShiftsPage'))
+const AdminPocketPromptCategoriesPage = lazyPage(() => import('./pages/admin/AdminPocketPromptCategoriesPage'))
+const AdminPocketPromptsPage = lazyPage(() => import('./pages/admin/AdminPocketPromptsPage'))
+const AdminClarityCardsPage = lazyPage(() => import('./pages/admin/AdminClarityCardsPage'))
+const AdminAffirmationCategoriesPage = lazyPage(() => import('./pages/admin/AdminAffirmationCategoriesPage'))
+const AdminAffirmationsPage = lazyPage(() => import('./pages/admin/AdminAffirmationsPage'))
+const AdminAfformationsPage = lazyPage(() => import('./pages/admin/AdminAfformationsPage'))
+const AdminVoiceNotesPage = lazyPage(() => import('./pages/admin/AdminVoiceNotesPage'))
+const AdminPractitionersPage = lazyPage(() => import('./pages/admin/AdminPractitionersPage'))
+const AdminSiteCopyPage = lazyPage(() => import('./pages/admin/AdminSiteCopyPage'))
+const AdminAgreementRecordsPage = lazyPage(() => import('./pages/admin/AdminAgreementRecordsPage'))
+const AdminBackupPage = lazyPage(() => import('./pages/admin/AdminBackupPage'))
 
 // Member Pages
-import DashboardPage from './pages/member/DashboardPage'
-import FieldPage from './pages/member/FieldPage'
-import AudioBreathsPage from './pages/member/AudioBreathsPage'
-import AudioBreathPlayerPage from './pages/member/AudioBreathPlayerPage'
-import GuidedShiftsPage from './pages/member/GuidedShiftsPage'
-import GuidedShiftPlayerPage from './pages/member/GuidedShiftPlayerPage'
-import PocketPromptsPage from './pages/member/PocketPromptsPage'
-import ClarityCardsPage from './pages/member/ClarityCardsPage'
-import ClarityCardDetailPage from './pages/member/ClarityCardDetailPage'
-import AfformationsPage from './pages/member/AfformationsPage'
-import VoiceNotesPage from './pages/member/VoiceNotesPage'
-import ProfilePage from './pages/member/ProfilePage'
-import MemberBillingPage from './pages/member/BillingPage'
+const DashboardPage = lazyPage(() => import('./pages/member/DashboardPage'))
+const FieldPage = lazyPage(() => import('./pages/member/FieldPage'))
+const AudioBreathsPage = lazyPage(() => import('./pages/member/AudioBreathsPage'))
+const AudioBreathPlayerPage = lazyPage(() => import('./pages/member/AudioBreathPlayerPage'))
+const GuidedShiftsPage = lazyPage(() => import('./pages/member/GuidedShiftsPage'))
+const GuidedShiftPlayerPage = lazyPage(() => import('./pages/member/GuidedShiftPlayerPage'))
+const PocketPromptsPage = lazyPage(() => import('./pages/member/PocketPromptsPage'))
+const ClarityCardsPage = lazyPage(() => import('./pages/member/ClarityCardsPage'))
+const ClarityCardDetailPage = lazyPage(() => import('./pages/member/ClarityCardDetailPage'))
+const AfformationsPage = lazyPage(() => import('./pages/member/AfformationsPage'))
+const VoiceNotesPage = lazyPage(() => import('./pages/member/VoiceNotesPage'))
+const ProfilePage = lazyPage(() => import('./pages/member/ProfilePage'))
+const MemberBillingPage = lazyPage(() => import('./pages/member/BillingPage'))
 
 function App() {
   return (
@@ -64,6 +66,10 @@ function App() {
       <BrowserRouter>
         <ScrollToTop />
         <StickyMobileCTA />
+        {/* Every page except the home page loads only when it's visited, so the
+            first visit downloads far less. The blank cream screen shows for the
+            split second a page takes to arrive. */}
+        <Suspense fallback={<div className="min-h-screen bg-bone" aria-busy="true" />}>
         <Routes>
           {/* Public Routes */}
           <Route path="/" element={<LandingPage />} />
@@ -239,6 +245,7 @@ function App() {
           {/* 404 — any unknown URL */}
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
+        </Suspense>
         <Analytics />
       </BrowserRouter>
       </SiteCopyProvider>

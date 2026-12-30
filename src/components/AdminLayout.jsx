@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, Suspense } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
@@ -278,7 +278,10 @@ const AdminLayout = () => {
 
             {/* Main Content Area */}
             <main className="flex-1 overflow-auto md:pt-0 pt-16">
-                <Outlet />
+                {/* Admin pages load on demand; keep the sidebar while one arrives. */}
+                <Suspense fallback={<p className="text-sm text-text-dark/50">Loading…</p>}>
+                    <Outlet />
+                </Suspense>
             </main>
         </div>
     );

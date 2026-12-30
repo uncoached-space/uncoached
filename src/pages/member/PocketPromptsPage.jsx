@@ -200,7 +200,7 @@ const PocketPromptsPage = () => {
             {/* Global Fixed Background Image */}
             <div className="fixed inset-0 z-0">
                 <img
-                    src={import.meta.env.BASE_URL + "images/Extra Backgrounds (4).jpg"}
+                    src={import.meta.env.BASE_URL + "images/Extra Backgrounds (4).webp"}
                     alt=""
                     className="w-full h-full object-cover"
                 />

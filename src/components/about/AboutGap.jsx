@@ -30,7 +30,7 @@ const AboutGap = () => {
         <section className="whitespace-pre-line py-24 relative overflow-hidden">
             {/* Background */}
             <div className="absolute inset-0 z-0">
-                <img
+                <img loading="lazy" decoding="async"
                     src={import.meta.env.BASE_URL + "bg/about/S2 The Gap - about.webp"}
                     alt="The Gap Background"
                     className="w-full h-full object-cover"

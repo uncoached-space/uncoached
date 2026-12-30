@@ -30,7 +30,7 @@ const HowItWorksSection = () => {
         <section className="py-24 relative overflow-hidden" id="how-it-works">
             {/* Background Image */}
             <div className="absolute inset-0 z-0">
-                <img src="https://techtomister.ca/mockup/sites/1/bg/S4.png" alt="" className="w-full h-full object-cover" />
+                <img loading="lazy" decoding="async" src="https://techtomister.ca/mockup/sites/1/bg/S4.png" alt="" className="w-full h-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-b from-background-light/30 via-transparent to-background-light/30 dark:from-background-dark/40 dark:via-background-dark/10 dark:to-background-dark/40"></div>
             </div>
 
@@ -50,7 +50,7 @@ const HowItWorksSection = () => {
                             key={index}
                             className={`group relative h-[450px] rounded-3xl overflow-hidden shadow-xl transition-transform hover:scale-105 duration-500 ${step.offset}`}
                         >
-                            <img
+                            <img loading="lazy" decoding="async"
                                 alt={step.title}
                                 className="absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700"
                                 src={step.image}

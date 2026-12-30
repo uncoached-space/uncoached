@@ -47,7 +47,7 @@ const ServicesSection = () => {
             className="bg-white rounded-2xl p-8 shadow-sm border border-clay/30 hover:shadow-lg transition-all duration-300 flex flex-col items-center text-center"
         >
             <div className="mb-6">
-                <img
+                <img loading="lazy" decoding="async"
                     src={import.meta.env.BASE_URL + service.icon}
                     alt={plain(copy(service.titleKey))}
                     className="w-32 h-32 object-contain drop-shadow-lg"
@@ -67,7 +67,7 @@ const ServicesSection = () => {
         <section className="whitespace-pre-line py-24 relative overflow-hidden" id="whats-inside">
             {/* Background Image */}
             <div className="absolute inset-0 z-0">
-                <img
+                <img loading="lazy" decoding="async"
                     src={import.meta.env.BASE_URL + "bg/S4_ What You'll Find Inside - homepage.webp"}
                     alt=""
                     className="w-full h-full object-cover"

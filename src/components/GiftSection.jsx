@@ -12,13 +12,13 @@ const GiftSection = () => {
         <section id="gift" className="whitespace-pre-line py-16 lg:py-48 relative overflow-hidden scroll-mt-24 bg-bone">
             {/* Background — desktop only; on mobile the image is stacked above the text */}
             <div className="absolute inset-0 z-0 hidden lg:block">
-                <img src={import.meta.env.BASE_URL + "bg/S7_ Give The Gift of Calm.webp"} alt="" className="w-full h-full object-cover object-left-bottom" />
+                <img loading="lazy" decoding="async" src={import.meta.env.BASE_URL + "bg/S7_ Give The Gift of Calm.webp"} alt="" className="w-full h-full object-cover object-left-bottom" />
                 <div className="absolute inset-0 bg-gradient-to-r from-transparent via-bone/15 to-bone/45"></div>
             </div>
 
             <div className="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
                 {/* Mobile image */}
-                <img
+                <img loading="lazy" decoding="async"
                     src={import.meta.env.BASE_URL + "bg/S7_ Give The Gift of Calm.webp"}
                     alt="Uncoached gift card"
                     className="lg:hidden w-full h-56 md:h-80 object-cover object-bottom rounded-2xl mb-8 shadow-md"

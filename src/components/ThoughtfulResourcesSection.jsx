@@ -16,8 +16,8 @@ const ThoughtfulResourcesSection = () => {
                 {/* The leaves fill the top right of this image. On a narrow screen a
                     full-size crop would put them behind the wording, so the section
                     uses the plain left side and shows the leaves above the heading. */}
-                <img src={import.meta.env.BASE_URL + BACKGROUND} alt="" className="w-full h-full object-cover object-left lg:object-right-top" />
-                <img
+                <img loading="lazy" decoding="async" src={import.meta.env.BASE_URL + BACKGROUND} alt="" className="w-full h-full object-cover object-left lg:object-right-top" />
+                <img loading="lazy" decoding="async"
                     src={import.meta.env.BASE_URL + BACKGROUND}
                     alt=""
                     className="lg:hidden absolute top-0 right-0 w-[150%] max-w-[900px] [mask-image:linear-gradient(to_bottom,black_70%,transparent)]"

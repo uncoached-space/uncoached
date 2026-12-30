@@ -7,7 +7,7 @@ const AboutClosing = () => {
         <section className="whitespace-pre-line py-32 relative overflow-hidden">
             {/* Background */}
             <div className="absolute inset-0 z-0">
-                <img
+                <img loading="lazy" decoding="async"
                     src={import.meta.env.BASE_URL + "bg/about/S7 This is not for everyone_Quiet invitation.webp"}
                     alt="Looking out window"
                     className="w-full h-full object-cover"

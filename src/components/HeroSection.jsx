@@ -8,6 +8,7 @@ const HeroSection = () => {
             {/* Background Image */}
             <div className="absolute inset-0 z-0">
                 <img
+                    fetchPriority="high"
                     src={import.meta.env.BASE_URL + "bg/S1 Hero Section.webp"}
                     alt=""
                     className="w-full h-full object-cover"

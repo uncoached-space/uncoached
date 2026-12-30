@@ -36,7 +36,7 @@ const IntegrationSection = () => {
         <section className="whitespace-pre-line py-24 relative overflow-hidden" id="integrate">
             {/* Background Image */}
             <div className="absolute inset-0 z-0">
-                <img
+                <img loading="lazy" decoding="async"
                     src={import.meta.env.BASE_URL + "bg/S2_ How We Help You Integrate - homepage.webp"}
                     alt=""
                     className="w-full h-full object-cover"

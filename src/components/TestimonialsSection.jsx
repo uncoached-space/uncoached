@@ -84,7 +84,7 @@ const TestimonialsSection = () => {
         <section className="py-24 relative overflow-hidden" id="testimonials">
             {/* Background Image */}
             <div className="absolute inset-0 z-0">
-                <img
+                <img loading="lazy" decoding="async"
                     src={import.meta.env.BASE_URL + "bg/S6_ What Others Say - homepage.webp"}
                     alt=""
                     className="w-full h-full object-cover"
@@ -128,7 +128,7 @@ const TestimonialsSection = () => {
                                             className="bg-white rounded-2xl p-8 shadow-sm border border-clay/30 hover:shadow-lg transition-all duration-300"
                                         >
                                             <div className="flex items-center gap-4 mb-4">
-                                                <img
+                                                <img loading="lazy" decoding="async"
                                                     src={testimonial.image}
                                                     alt={testimonial.name}
                                                     className="w-14 h-14 rounded-full object-cover"

@@ -57,7 +57,7 @@ const SubscribeSection = () => {
         <section className="whitespace-pre-line py-40 lg:py-60 relative overflow-hidden">
             {/* Background */}
             <div className="absolute inset-0 z-0">
-                <img src={import.meta.env.BASE_URL + "bg/S8 - Subscribe.webp"} alt="" className="w-full h-full object-cover object-bottom" />
+                <img loading="lazy" decoding="async" src={import.meta.env.BASE_URL + "bg/S8 - Subscribe.webp"} alt="" className="w-full h-full object-cover object-bottom" />
                 <div className="absolute inset-0 bg-charcoal/70"></div>
             </div>
 
